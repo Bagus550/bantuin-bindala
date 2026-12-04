@@ -1,7 +1,8 @@
 /**
  * @file main.js
  * Composition root / entry point aplikasi.
- * Menghubungkan data statis, komponen UI, dan alur interaksi antar bagian halaman.
+ * Menghubungkan data statis, komponen UI, modal checkout harga tetap, kalkulator paket custom,
+ * dan form konsultasi admin.
  */
 
 import { TESTIMONIALS, WORKFLOW_STEPS } from './data/catalog.js';
@@ -10,8 +11,10 @@ import { initServicesSection } from './components/servicesSection.js';
 import { initCalculatorSection } from './components/calculatorSection.js';
 import { initFaqSection } from './components/faqSection.js';
 import { initOrderFormSection } from './components/orderFormSection.js';
+import { initCheckoutModal } from './components/checkoutModal.js';
 import { getIcon } from './components/icons.js';
 import { initScrollEffects } from './components/scrollEffects.js';
+import { showToast } from './components/toast.js';
 
 function renderWorkflowSteps() {
   const container = document.getElementById('workflow-grid');
@@ -65,19 +68,30 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaqSection();
 
   const orderController = initOrderFormSection();
+  const checkoutController = initCheckoutModal();
 
-  initServicesSection({
-    onSelectService: (service) => {
-      orderController?.prefillService(service.title);
-    },
-  });
-
-  initCalculatorSection({
+  const calculatorController = initCalculatorSection({
     onApplyEstimate: ({ estimate, levelLabel }) => {
       orderController?.prefillEstimate({
         estimateSummary: estimate.summaryText,
         levelLabel,
       });
+    },
+  });
+
+  initServicesSection({
+    onCheckoutFixed: (service) => {
+      checkoutController?.open(service);
+    },
+    onCalculateCustom: (service) => {
+      if (service.calcPreset) {
+        calculatorController?.selectTaskType(service.calcPreset);
+      }
+      document.getElementById('kalkulator')?.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Kalkulator diset ke "${service.title}". Atur kebutuhanmu di bawah!`, 'info');
+    },
+    onConsultCustom: (service) => {
+      orderController?.prefillService(service.title);
     },
   });
 });

@@ -167,4 +167,18 @@ export function initCalculatorSection({ onApplyEstimate }) {
   renderUrgencyButtons();
   renderExtras();
   updateResult();
+
+  return {
+    selectTaskType(taskTypeId) {
+      const selectedTask = CALCULATOR_CONFIG.taskTypes.find((t) => t.id === taskTypeId);
+      if (!selectedTask) return;
+      state.taskTypeId = selectedTask.id;
+      taskSelect.value = selectedTask.id;
+      volumeInput.min = selectedTask.min;
+      volumeInput.max = selectedTask.max;
+      state.volume = selectedTask.defaultVol;
+      volumeInput.value = selectedTask.defaultVol;
+      updateResult();
+    },
+  };
 }

@@ -1,8 +1,7 @@
 /**
  * @file catalog.js
  * Domain data statis untuk layanan pemrograman (Web, Flutter, Python/ML, C++ & Arduino IDE),
- * alur kerja, testimoni, FAQ, dan konfigurasi kalkulator.
- * Ubah data di file ini untuk menyesuaikan konten tanpa menyentuh logika UI.
+ * terbagi menjadi Paket Harga Tetap (siap checkout/payment gateway) dan Paket Custom (via kalkulator & konsultasi).
  */
 
 export const BRAND_CONFIG = {
@@ -11,6 +10,12 @@ export const BRAND_CONFIG = {
   whatsappNumber: '6281234567890', // Ganti dengan nomor WhatsApp admin (format 62...)
   instagramHandle: '@bantuin.coding',
   operatingHours: 'Setiap Hari • 08.00 – 23.00 WIB',
+};
+
+export const PAYMENT_CONFIG = {
+  activeProvider: 'manual_wa', // Opsi siap kembang: 'manual_wa' | 'midtrans_snap' | 'xendit_invoice' | 'tripay'
+  currency: 'IDR',
+  apiEndpoint: '/api/checkout', // Dipakai saat adapter gateway backend diaktifkan
 };
 
 export const SERVICE_CATEGORIES = [
@@ -22,31 +27,96 @@ export const SERVICE_CATEGORIES = [
 ];
 
 export const SERVICES = [
+  // === PAKET HARGA TETAP (FIXED PRICE - SIAP PAYMENT GATEWAY) ===
   {
-    id: 'web-basic-smk',
-    category: 'web',
-    badge: 'SMA/SMK & Kuliah',
-    title: 'Web Statis & Tugas HTML/CSS/JS',
+    id: 'pkg-py-basic',
+    sku: 'PKG-PY-BASIC',
+    pricingType: 'fixed',
+    category: 'python-ml',
+    badge: 'Harga Tetap',
+    title: 'Python Dasar & Praktikum',
     description:
-      'Pembuatan web profil, landing page tugas sekolah/praktikum menggunakan HTML5, CSS3, Tailwind, dan JavaScript native yang rapi dan responsif.',
-    priceStart: 50000,
-    unit: 'per proyek',
+      'Paket siap pesan untuk tugas algoritma, struktur data, OOP, atau otomasi sederhana dengan Python.',
+    price: 65000,
+    unit: 'per paket modul',
     eta: '1 – 2 Hari',
-    accentBg: 'bg-sun',
+    accentBg: 'bg-pink',
     features: [
-      'Kode bersih, terstruktur & mudah dibaca',
-      'Responsif di tampilan HP maupun laptop',
-      'Cocok untuk tugas praktikum & UKK SMK RPL',
+      '1 modul script .py siap run tanpa error',
+      'Komentar penjelasan di setiap fungsi utama',
+      'Contoh input/output & 1x revisi penyesuaian',
     ],
   },
   {
-    id: 'web-fullstack',
+    id: 'pkg-web-landing',
+    sku: 'PKG-WEB-LANDING',
+    pricingType: 'fixed',
     category: 'web',
-    badge: 'Fullstack / CRUD',
+    badge: 'Harga Tetap',
+    title: 'Web Statis HTML/CSS/Tailwind',
+    description:
+      'Pembuatan 1 halaman web profil, portofolio, atau landing page tugas sekolah/kuliah yang responsif dan rapi.',
+    price: 85000,
+    unit: 'per 1 halaman',
+    eta: '1 – 2 Hari',
+    accentBg: 'bg-sun',
+    features: [
+      '1 halaman responsif (HP & laptop) + aset rapi',
+      'Kode bersih HTML5, CSS/Tailwind & JS native',
+      'Cocok untuk tugas praktikum & UKK awal',
+    ],
+  },
+  {
+    id: 'pkg-ard-basic',
+    sku: 'PKG-ARD-BASIC',
+    pricingType: 'fixed',
+    category: 'arduino-cpp',
+    badge: 'Harga Tetap',
+    title: 'Arduino Basic Sketch + Wiring',
+    description:
+      'Program C++ Arduino (.ino) untuk rangkaian dasar 1–2 sensor/aktuator lengkap dengan simulasi Wokwi.',
+    price: 95000,
+    unit: 'per rangkaian',
+    eta: '1 – 3 Hari',
+    accentBg: 'bg-tangerine',
+    features: [
+      'File sketch .ino + daftar library yang dibutuhkan',
+      'Diagram wiring pin-to-pin / link simulasi Wokwi',
+      'Penjelasan alur setup() dan loop() di komentar',
+    ],
+  },
+  {
+    id: 'pkg-flt-ui',
+    sku: 'PKG-FLT-UI',
+    pricingType: 'fixed',
+    category: 'mobile',
+    badge: 'Harga Tetap',
+    title: 'Flutter UI Slicing (3 Screen)',
+    description:
+      'Slicing 3 halaman UI aplikasi mobile Flutter modern dari desain atau referensi untuk tugas kuliah/proyek.',
+    price: 175000,
+    unit: 'per 3 screen',
+    eta: '2 – 4 Hari',
+    accentBg: 'bg-sky',
+    features: [
+      '3 screen UI responsif dengan widget terstruktur',
+      'Navigasi antar halaman & aset ikon terpasang',
+      'Siap flutter run di emulator atau HP Android',
+    ],
+  },
+
+  // === PAKET CUSTOM (HARGA VIA KALKULATOR & KONSULTASI ADMIN) ===
+  {
+    id: 'web-fullstack',
+    sku: 'CST-WEB-FULLSTACK',
+    pricingType: 'custom',
+    calcPreset: 'web',
+    category: 'web',
+    badge: 'Paket Custom',
     title: 'Web App Laravel, React & API',
     description:
-      'Pengembangan aplikasi web dinamis lengkap dengan login/auth, database MySQL/PostgreSQL, dashboard admin, hingga integrasi REST API.',
-    priceStart: 175000,
+      'Pengembangan aplikasi web dinamis lengkap dengan login/auth, database MySQL/PostgreSQL, dashboard admin, hingga REST API.',
+    priceStart: 200000,
     unit: 'tergantung fitur',
     eta: '2 – 7 Hari',
     accentBg: 'bg-mint',
@@ -57,47 +127,36 @@ export const SERVICES = [
     ],
   },
   {
-    id: 'mobile-flutter',
+    id: 'mobile-flutter-app',
+    sku: 'CST-FLT-APP',
+    pricingType: 'custom',
+    calcPreset: 'flutter',
     category: 'mobile',
-    badge: 'Android / iOS',
-    title: 'Aplikasi Mobile Flutter & Firebase',
+    badge: 'Paket Custom',
+    title: 'Aplikasi Flutter + API / Firebase',
     description:
-      'Slicing UI modern, state management (Provider/Riverpod/Bloc), koneksi REST API atau Firebase Auth/Firestore untuk tugas kuliah maupun proyek akhir.',
-    priceStart: 200000,
-    unit: 'tergantung screen',
+      'Aplikasi mobile lengkap dengan state management (Provider/Riverpod/Bloc), koneksi REST API, atau Firebase Auth/Firestore.',
+    priceStart: 250000,
+    unit: 'tergantung fitur',
     eta: '3 – 7 Hari',
     accentBg: 'bg-sky',
     features: [
-      'Clean folder structure & widget reusable',
+      'Clean folder structure & integrasi backend/API',
       'Bisa build APK siap demo di HP Android',
       'Penjelasan alur screen & API untuk presentasi',
     ],
   },
   {
-    id: 'python-dasar',
+    id: 'python-ml-custom',
+    sku: 'CST-PY-ML',
+    pricingType: 'custom',
+    calcPreset: 'python-ml',
     category: 'python-ml',
-    badge: 'Praktikum & Tugas',
-    title: 'Python Dasar, OOP & Otomasi',
+    badge: 'Paket Custom',
+    title: 'Machine Learning & Notebook Custom',
     description:
-      'Bantuan tugas algoritma, struktur data, OOP, web scraping, hingga aplikasi desktop sederhana (Tkinter) dengan Python.',
-    priceStart: 60000,
-    unit: 'per modul / tugas',
-    eta: '1 – 3 Hari',
-    accentBg: 'bg-pink',
-    features: [
-      'Komentar penjelasan di setiap blok fungsi',
-      'Bebas error & dilengkapi contoh input/output',
-      'Cocok untuk tugas mingguan & UAS coding',
-    ],
-  },
-  {
-    id: 'python-ml',
-    category: 'python-ml',
-    badge: 'Data & AI',
-    title: 'Machine Learning & Jupyter Notebook',
-    description:
-      'Exploratory Data Analysis (EDA), preprocessing, training & evaluasi model (Scikit-Learn, TensorFlow, PyTorch, YOLO) lengkap dengan visualisasi grafik.',
-    priceStart: 220000,
+      'EDA, preprocessing, training & evaluasi model (Scikit-Learn, TensorFlow, PyTorch, YOLO) sesuai dataset penelitian/tugas.',
+    priceStart: 225000,
     unit: 'per eksperimen',
     eta: '2 – 6 Hari',
     accentBg: 'bg-lavender',
@@ -108,20 +167,23 @@ export const SERVICES = [
     ],
   },
   {
-    id: 'arduino-cpp',
+    id: 'arduino-iot-custom',
+    sku: 'CST-ARD-IOT',
+    pricingType: 'custom',
+    calcPreset: 'arduino-cpp',
     category: 'arduino-cpp',
-    badge: 'IoT & Embedded',
-    title: 'C++ & Arduino IDE (Sketch + Wiring)',
+    badge: 'Paket Custom',
+    title: 'Sistem IoT Multi-Sensor & ESP32',
     description:
-      'Penulisan program C++ Arduino (.ino) untuk Uno, Nano, atau ESP32/ESP8266, integrasi sensor/aktuator, LCD/OLED, serta simulasi Wokwi/Tinkercad.',
-    priceStart: 75000,
-    unit: 'per rangkaian',
-    eta: '1 – 4 Hari',
+      'Proyek IoT C++ untuk ESP32/ESP8266/Arduino dengan banyak sensor, kontrol relay/servo, serta kirim data ke Blynk/Web/MQTT.',
+    priceStart: 165000,
+    unit: 'tergantung modul',
+    eta: '2 – 6 Hari',
     accentBg: 'bg-tangerine',
     features: [
-      'Sketch .ino + daftar library yang dipakai',
-      'Diagram wiring pin-to-pin atau link simulasi Wokwi',
-      'Cocok untuk tugas praktikum & proyek IoT SMK/Kuliah',
+      'Integrasi multi-sensor, OLED/LCD & koneksi Wi-Fi',
+      'Sketch .ino modular + skema wiring lengkap',
+      'Sesi bantuan troubleshooting saat uji coba alat',
     ],
   },
 ];
@@ -129,16 +191,16 @@ export const SERVICES = [
 export const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Kirim Brief & Modul',
+    title: 'Pilih Tetap atau Custom',
     description:
-      'Bagikan soal praktikum, list fitur, dataset, atau skema rangkaian Arduino beserta target deadline kamu.',
+      'Untuk paket Harga Tetap bisa langsung klik Pesan Langsung. Untuk proyek Custom, hitung dulu estimasi biayanya di kalkulator.',
     bg: 'bg-sun',
   },
   {
     step: '02',
-    title: 'Estimasi & Deal',
+    title: 'Konfirmasi & Pembayaran',
     description:
-      'Kami cek kompleksitas kode dan kasih harga transparan. Cocok? Cukup DP 50% untuk langsung mulai ngoding.',
+      'Paket Harga Tetap langsung dapat invoice pasti. Paket Custom dikonsultasikan dulu ke admin lalu DP 50% untuk masuk antrean.',
     bg: 'bg-mint',
   },
   {
@@ -152,7 +214,7 @@ export const WORKFLOW_STEPS = [
     step: '04',
     title: 'Demo, Paham & Kelar',
     description:
-      'Cek jalannya program sebelum pelunasan. Ada bug atau revisi fitur minor? Kami bantu bereskan plus jelasin alur kodenya!',
+      'Cek jalannya program sebelum serah terima final. Ada bug atau revisi fitur minor? Kami bantu bereskan plus jelasin alur kodenya!',
     bg: 'bg-pink',
   },
 ];
@@ -189,19 +251,19 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   {
+    question: 'Apa bedanya Paket Harga Tetap dan Paket Custom?',
+    answer:
+      'Paket Harga Tetap punya ruang lingkup & deliverables yang sudah pasti (misal 1 halaman web statis atau 3 screen UI Flutter), sehingga bisa langsung dipesan tanpa negosiasi. Paket Custom dipakai untuk proyek berfitur kompleks (CRUD, API, ML dataset, IoT multi-sensor) yang biayanya dihitung lewat kalkulator & konsultasi admin.',
+  },
+  {
     question: 'Apakah saya akan mengerti cara kerja kodenya saat presentasi atau sidang?',
     answer:
-      'Pasti! Setiap source code kami lengkapi dengan komentar yang jelas serta file README cara menjalankan program. Kamu juga bisa pilih tambahan sesi/video penjelasan alur kode agar siap saat ditanya guru atau dosen.',
+      'Pasti! Setiap source code kami lengkapi dengan komentar yang jelas serta panduan menjalankan program. Kamu juga bisa pilih tambahan sesi/video penjelasan alur kode agar siap saat ditanya guru atau dosen.',
   },
   {
     question: 'Untuk Arduino IDE, apakah harus kirim hardware fisik ke admin?',
     answer:
       'Tidak perlu. Kami bisa menulis sketch C++ (.ino) dan mengujinya lewat simulator seperti Wokwi atau Tinkercad, lengkap dengan panduan wiring pin. Jika kamu punya komponen fisik, kami juga bisa bantu debugging lewat video/foto rangkaian.',
-  },
-  {
-    question: 'Bahasa dan framework apa saja yang didukung?',
-    answer:
-      'Fokus utama kami meliputi Web (HTML/CSS/Tailwind, JS, PHP/Laravel, React, Node.js), Mobile (Flutter/Dart + Firebase/REST API), Python & Machine Learning (Pandas, Scikit-Learn, TensorFlow, PyTorch), serta C/C++ (algoritma dasar maupun Arduino IDE/ESP32).',
   },
   {
     question: 'Bagaimana jika program error saat dijalankan di laptop saya?',

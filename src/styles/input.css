@@ -19,6 +19,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     background-color: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -145,6 +146,32 @@
 
 .nb-pop-in {
   animation: nb-pop-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Scroll-Reveal untuk Visibilitas Section (Ringan & Tidak Berlebihan) */
+.nb-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 440ms cubic-bezier(0.22, 1, 0.36, 1), transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nb-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nb-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .nb-marquee-track {
+    animation: none;
+  }
 }
 
 /* Custom Scrollbar */

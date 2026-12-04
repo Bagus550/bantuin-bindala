@@ -80,6 +80,10 @@
         Konsultasi Gratis ↗
       </a>
     </div>
+    <!-- Subtle Scroll Progress Bar -->
+    <div class="h-[3px] w-full bg-transparent">
+      <div id="scroll-progress" class="h-full w-0 bg-pink transition-[width] duration-75 ease-out"></div>
+    </div>
   </header>
 
   <main>
@@ -130,7 +134,7 @@
         </div>
 
         <!-- Hero Right: Neo-Brutalism Interactive-Style Visual Board -->
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5" data-parallax="0.06">
           <div class="nb-card bg-paper nb-shadow-lg p-5 sm:p-6 relative">
             <div class="flex items-center justify-between pb-3 mb-4 border-b-[3px] border-ink">
               <div class="flex items-center gap-2">
@@ -217,7 +221,7 @@
     </div>
 
     <!-- Services Catalog Section -->
-    <section id="layanan" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+    <section id="layanan" data-reveal class="nb-reveal max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
           <span class="inline-block bg-sky nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
@@ -240,7 +244,7 @@
     </section>
 
     <!-- Workflow Section -->
-    <section id="cara-kerja" class="bg-paper border-y-[3px] border-ink py-16 md:py-20">
+    <section id="cara-kerja" data-reveal class="nb-reveal bg-paper border-y-[3px] border-ink py-16 md:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="inline-block bg-pink nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
@@ -259,7 +263,7 @@
     </section>
 
     <!-- Interactive Cost Calculator Section -->
-    <section id="kalkulator" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+    <section id="kalkulator" data-reveal class="nb-reveal max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
       <div class="mb-10">
         <span class="inline-block bg-mint nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
           Simulasi Transparan
@@ -356,7 +360,7 @@
     </section>
 
     <!-- Testimonials Section -->
-    <section id="testimoni" class="bg-sky/35 border-y-[3px] border-ink py-16 md:py-20">
+    <section id="testimoni" data-reveal class="nb-reveal bg-sky/35 border-y-[3px] border-ink py-16 md:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
@@ -377,7 +381,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+    <section id="faq" data-reveal class="nb-reveal max-w-4xl mx-auto px-4 sm:px-6 py-16 md:py-20">
       <div class="text-center mb-10">
         <span class="inline-block bg-lavender nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
           FAQ
@@ -394,7 +398,7 @@
     </section>
 
     <!-- Order / Consultation Form Section -->
-    <section id="konsultasi" class="bg-paper border-t-[3px] border-ink py-16 md:py-20">
+    <section id="konsultasi" data-reveal class="nb-reveal bg-paper border-t-[3px] border-ink py-16 md:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Form -->

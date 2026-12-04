@@ -11,6 +11,7 @@ import { initCalculatorSection } from './components/calculatorSection.js';
 import { initFaqSection } from './components/faqSection.js';
 import { initOrderFormSection } from './components/orderFormSection.js';
 import { getIcon } from './components/icons.js';
+import { initScrollEffects } from './components/scrollEffects.js';
 
 function renderWorkflowSteps() {
   const container = document.getElementById('workflow-grid');
@@ -58,6 +59,7 @@ function renderTestimonials() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
+  initScrollEffects();
   renderWorkflowSteps();
   renderTestimonials();
   initFaqSection();

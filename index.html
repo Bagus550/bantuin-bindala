@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BantuIn. — Partner Tugas Coding, Web, Flutter, Python/ML &amp; Arduino</title>
+  <meta
+    name="description"
+    content="Jasa bantu tugas pemrograman Web, Mobile Flutter, Python & Machine Learning, serta C++ Arduino IDE untuk siswa SMA/SMK dan mahasiswa. Kode bersih, bebas error, plus penjelasan."
+  />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Compiled Tailwind CSS v4 -->
+  <link rel="stylesheet" href="./src/styles/output.css" />
+</head>
+<body class="nb-grid-bg text-ink antialiased overflow-x-hidden">
+  <!-- Sticky Topbar Announcement -->
+  <div class="bg-ink text-sun text-xs sm:text-sm font-mono py-2 px-4 text-center border-b-[3px] border-ink flex items-center justify-center gap-2">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    <span>Promo Praktikum &amp; UKK: Diskon <span class="underline decoration-pink decoration-2 font-bold">15%</span> untuk tugas Web, Flutter, Python/ML &amp; Arduino IDE!</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b-[3px] border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-10 h-10 bg-sun nb-border nb-shadow-sm flex items-center justify-center font-display font-bold text-xl group-hover:-rotate-6 transition-transform">
+          B!
+        </span>
+        <span class="font-display font-bold text-2xl tracking-tight">BantuIn.</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 font-display font-bold text-sm" aria-label="Navigasi Utama">
+        <a href="#layanan" class="hover:underline decoration-[3px] decoration-pink underline-offset-4">Layanan</a>
+        <a href="#cara-kerja" class="hover:underline decoration-[3px] decoration-mint underline-offset-4">Cara Kerja</a>
+        <a href="#kalkulator" class="hover:underline decoration-[3px] decoration-sky underline-offset-4">Cek Harga</a>
+        <a href="#testimoni" class="hover:underline decoration-[3px] decoration-sun underline-offset-4">Testimoni</a>
+        <a href="#faq" class="hover:underline decoration-[3px] decoration-lavender underline-offset-4">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="#konsultasi"
+          class="hidden sm:inline-flex nb-btn bg-mint px-4 py-2 font-display font-bold text-sm items-center gap-2"
+        >
+          <span>Konsultasi Gratis</span>
+          <span>↗</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="md:hidden nb-btn bg-sun w-10 h-10 flex items-center justify-center font-mono font-bold text-lg"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Buka menu navigasi"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-paper border-t-[3px] border-ink px-4 py-4 space-y-2">
+      <a href="#layanan" class="block nb-border bg-white px-4 py-2.5 font-display font-bold">Layanan</a>
+      <a href="#cara-kerja" class="block nb-border bg-white px-4 py-2.5 font-display font-bold">Cara Kerja</a>
+      <a href="#kalkulator" class="block nb-border bg-white px-4 py-2.5 font-display font-bold">Cek Harga</a>
+      <a href="#testimoni" class="block nb-border bg-white px-4 py-2.5 font-display font-bold">Testimoni</a>
+      <a href="#faq" class="block nb-border bg-white px-4 py-2.5 font-display font-bold">FAQ</a>
+      <a href="#konsultasi" class="block nb-btn bg-mint px-4 py-2.5 font-display font-bold text-center">
+        Konsultasi Gratis ↗
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:pt-16 md:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Hero Left -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-pink nb-border nb-shadow-sm px-3.5 py-1.5 font-mono text-xs sm:text-sm font-bold uppercase">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>Web • Flutter • Python/ML • C++ Arduino</span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight">
+            Kodingan Error?
+            <span class="inline-block bg-sun nb-border px-2.5 py-0.5 -rotate-1 my-1">Biar BantuIn.</span>
+            yang Beresin!
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink/85 leading-relaxed max-w-2xl">
+            Bantuan tugas pemrograman untuk siswa SMA/SMK (RPL/TKJ) hingga mahasiswa. Mulai dari Web, Mobile Flutter, Python/Machine Learning, sampai C++ Arduino IDE — lengkap dengan komentar kode &amp; penjelasan alurnya.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#konsultasi" class="nb-btn bg-sun px-6 py-3.5 font-display font-bold text-base sm:text-lg">
+              Mulai Konsultasi Gratis →
+            </a>
+            <a href="#kalkulator" class="nb-btn bg-white px-6 py-3.5 font-display font-bold text-base sm:text-lg">
+              Hitung Estimasi Biaya
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl">
+            <div class="nb-card bg-white p-3 text-center">
+              <p class="font-display font-bold text-xl sm:text-2xl">1.200+</p>
+              <p class="font-mono text-[11px] sm:text-xs text-ink/75">Tugas Kelar</p>
+            </div>
+            <div class="nb-card bg-mint p-3 text-center">
+              <p class="font-display font-bold text-xl sm:text-2xl">4.9/5</p>
+              <p class="font-mono text-[11px] sm:text-xs text-ink/80">Rating Klien</p>
+            </div>
+            <div class="nb-card bg-sky p-3 text-center">
+              <p class="font-display font-bold text-xl sm:text-2xl">100%</p>
+              <p class="font-mono text-[11px] sm:text-xs text-ink/80">Privasi Aman</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right: Neo-Brutalism Interactive-Style Visual Board -->
+        <div class="lg:col-span-5">
+          <div class="nb-card bg-paper nb-shadow-lg p-5 sm:p-6 relative">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b-[3px] border-ink">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full bg-pink nb-border inline-block"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-sun nb-border inline-block"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-mint nb-border inline-block"></span>
+              </div>
+              <span class="font-mono text-xs font-bold uppercase bg-white nb-border px-2 py-0.5">
+                Status Tutor: Ready!
+              </span>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="nb-border bg-white p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[11px] uppercase bg-sun px-2 py-0.5 nb-border font-bold">Web &amp; Mobile</span>
+                  <p class="font-display font-bold text-base mt-1.5">HTML/JS, Laravel, React &amp; Flutter</p>
+                </div>
+                <span class="w-10 h-10 bg-sun nb-border flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+              </div>
+
+              <div class="nb-border bg-mint p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[11px] uppercase bg-white px-2 py-0.5 nb-border font-bold">Python &amp; AI</span>
+                  <p class="font-display font-bold text-base mt-1.5">Algoritma, Data Science &amp; ML Colab</p>
+                </div>
+                <span class="w-10 h-10 bg-white nb-border flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
+                </span>
+              </div>
+
+              <div class="nb-border bg-lavender p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[11px] uppercase bg-white px-2 py-0.5 nb-border font-bold">C++ &amp; Embedded</span>
+                  <p class="font-display font-bold text-base mt-1.5">Arduino IDE, ESP32 &amp; Simulasi Wokwi</p>
+                </div>
+                <span class="w-10 h-10 bg-white nb-border flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t-[3px] border-dashed border-ink/40 flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold inline-flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Fast Response 08.00–23.00 WIB</span>
+              </span>
+              <a href="#layanan" class="font-display font-bold text-sm underline decoration-2">Lihat Katalog ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Ticker -->
+    <div class="bg-sun border-y-[3px] border-ink py-3 overflow-hidden select-none">
+      <div class="nb-marquee-track font-display font-bold text-sm sm:text-base uppercase tracking-wide gap-8">
+        <span>ANTI BUG &amp; ERROR</span>
+        <span>◆</span>
+        <span>WEB HTML / LARAVEL / REACT</span>
+        <span>◆</span>
+        <span>MOBILE FLUTTER &amp; FIREBASE</span>
+        <span>◆</span>
+        <span>PYTHON &amp; MACHINE LEARNING</span>
+        <span>◆</span>
+        <span>C++ &amp; ARDUINO IDE</span>
+        <span>◆</span>
+        <span>KODE BERSIH + PENJELASAN</span>
+        <span>◆</span>
+        <span>ANTI BUG &amp; ERROR</span>
+        <span>◆</span>
+        <span>WEB HTML / LARAVEL / REACT</span>
+        <span>◆</span>
+        <span>MOBILE FLUTTER &amp; FIREBASE</span>
+        <span>◆</span>
+        <span>PYTHON &amp; MACHINE LEARNING</span>
+        <span>◆</span>
+        <span>C++ &amp; ARDUINO IDE</span>
+        <span>◆</span>
+        <span>KODE BERSIH + PENJELASAN</span>
+      </div>
+    </div>
+
+    <!-- Services Catalog Section -->
+    <section id="layanan" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="inline-block bg-sky nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
+            Katalog Layanan
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl">
+            Pilih Bantuan Sesuai Kebutuhanmu
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-ink/80 max-w-md">
+          Filter berdasarkan jenjang atau jenis tugas. Klik <strong>Detail</strong> untuk cek benefit lengkap atau langsung <strong>Pilih</strong>.
+        </p>
+      </div>
+
+      <!-- Filter Buttons (Rendered by JS) -->
+      <div id="service-filters" class="flex flex-wrap gap-3 mb-8"></div>
+
+      <!-- Service Cards Grid (Rendered by JS) -->
+      <div id="service-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="cara-kerja" class="bg-paper border-y-[3px] border-ink py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block bg-pink nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
+            Alur Order Simpel
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mb-3">
+            4 Langkah Tugas Langsung Beres
+          </h2>
+          <p class="text-sm sm:text-base text-ink/80">
+            Proses transparan dari awal kirim brief sampai program jalan mulus di laptop atau board kamu.
+          </p>
+        </div>
+
+        <div id="workflow-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Cost Calculator Section -->
+    <section id="kalkulator" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="mb-10">
+        <span class="inline-block bg-mint nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
+          Simulasi Transparan
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mb-2">
+          Kalkulator Estimasi Biaya
+        </h2>
+        <p class="text-sm sm:text-base text-ink/80 max-w-2xl">
+          Atur jenjang, jenis tugas, jumlah halaman/soal, dan tenggat waktu untuk melihat perkiraan biaya secara real-time.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Controls -->
+        <div class="lg:col-span-7 nb-card bg-white p-5 sm:p-7 space-y-6">
+          <div>
+            <label class="block font-display font-bold text-base mb-2.5">1. Pilih Jenjang Pendidikan</label>
+            <div id="calc-levels" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div>
+            <label for="calc-task-type" class="block font-display font-bold text-base mb-2.5">
+              2. Jenis Tugas / Pengerjaan
+            </label>
+            <select id="calc-task-type" class="nb-input w-full px-4 py-3 font-semibold text-sm sm:text-base"></select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label id="calc-volume-label" for="calc-volume" class="font-display font-bold text-base">
+                3. Perkiraan Jumlah
+              </label>
+              <span id="calc-volume-value" class="bg-sun nb-border px-3 py-1 font-mono text-sm font-bold">
+                10 Halaman
+              </span>
+            </div>
+            <input
+              id="calc-volume"
+              type="range"
+              min="3"
+              max="50"
+              value="10"
+              class="w-full accent-ink cursor-pointer h-3 bg-paper nb-border"
+            />
+          </div>
+
+          <div>
+            <label class="block font-display font-bold text-base mb-2.5">4. Tingkat Urgensi Deadline</label>
+            <div id="calc-urgencies" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div>
+            <label class="block font-display font-bold text-base mb-2.5">5. Tambahan Opsional</label>
+            <div id="calc-extras" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Output Card -->
+        <div class="lg:col-span-5 nb-card bg-sun nb-shadow-lg p-6 sm:p-7 lg:sticky lg:top-24">
+          <span class="inline-block bg-white nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-4">
+            Hasil Estimasi
+          </span>
+
+          <p class="text-sm font-semibold text-ink/80 mb-1">Perkiraan Rentang Biaya</p>
+          <p id="calc-price-range" class="font-display font-bold text-3xl sm:text-4xl mb-4">
+            Rp 0 – Rp 0
+          </p>
+
+          <div class="bg-white nb-border p-4 space-y-2.5 mb-5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-mono text-ink/75">Estimasi Selesai:</span>
+              <span id="calc-eta" class="font-display font-bold">3 – 5 Hari</span>
+            </div>
+            <div class="border-t-2 border-dashed border-ink/20 pt-2.5">
+              <p class="font-mono text-xs text-ink/75 mb-1">Ringkasan Pilihan:</p>
+              <p id="calc-summary-text" class="text-xs font-semibold leading-relaxed"></p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="calc-apply-btn"
+            class="nb-btn bg-ink text-sun w-full py-3.5 px-5 font-display font-bold text-base flex items-center justify-center gap-2"
+          >
+            <span>Masukkan Estimasi ke Form Order</span>
+            <span>→</span>
+          </button>
+
+          <p class="text-[11px] font-mono text-ink/75 mt-3 leading-relaxed">
+            *Harga final dapat menyesuaikan tingkat kesulitan rubrik &amp; ketersediaan data setelah dicek admin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimoni" class="bg-sky/35 border-y-[3px] border-ink py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block bg-white nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
+              Kata Mereka
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl">
+              Sudah Bantu Ribuan Deadline Aman
+            </h2>
+          </div>
+          <span class="font-mono text-xs sm:text-sm font-bold bg-sun nb-border px-3 py-1.5 self-start md:self-auto">
+            ★ 4.9 / 5.0 Kepuasan Klien
+          </span>
+        </div>
+
+        <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="text-center mb-10">
+        <span class="inline-block bg-lavender nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-3">
+          FAQ
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mb-2">
+          Pertanyaan yang Sering Ditanyakan
+        </h2>
+        <p class="text-sm sm:text-base text-ink/80">
+          Masih ragu soal privasi, revisi, atau pembayaran? Cek jawabannya di sini.
+        </p>
+      </div>
+
+      <div id="faq-list" class="space-y-4"></div>
+    </section>
+
+    <!-- Order / Consultation Form Section -->
+    <section id="konsultasi" class="bg-paper border-t-[3px] border-ink py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form -->
+          <div class="lg:col-span-7 nb-card bg-white p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <span class="inline-block bg-pink nb-border px-3 py-1 font-mono text-xs font-bold uppercase mb-2">
+                  Konsultasi Gratis
+                </span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl">Kirim Brief Tugasmu</h2>
+              </div>
+              <span
+                id="order-selected-badge"
+                class="hidden bg-sun nb-border px-3 py-1 font-mono text-xs font-bold"
+              ></span>
+            </div>
+
+            <form id="order-form" class="space-y-4" novalidate>
+              <input type="hidden" id="order-service-interest" name="serviceInterest" />
+              <input type="hidden" id="order-estimate-summary" name="estimateSummary" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="order-name" class="block font-display font-bold text-sm mb-1.5">Nama Panggilan *</label>
+                  <input
+                    id="order-name"
+                    name="name"
+                    type="text"
+                    placeholder="Contoh: Bima"
+                    class="nb-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                  <p data-error-for="name" class="hidden text-xs font-bold text-red-600 mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="order-contact" class="block font-display font-bold text-sm mb-1.5">No. WhatsApp / Telegram *</label>
+                  <input
+                    id="order-contact"
+                    name="contact"
+                    type="text"
+                    placeholder="0812xxxx / @username"
+                    class="nb-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                  <p data-error-for="contact" class="hidden text-xs font-bold text-red-600 mt-1"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="order-level" class="block font-display font-bold text-sm mb-1.5">Jenjang *</label>
+                  <select id="order-level" name="level" class="nb-input w-full px-3.5 py-2.5 text-sm font-medium">
+                    <option value="SMA / SMK (RPL/TKJ)">SMA / SMK (RPL / TKJ / Elektronika)</option>
+                    <option value="Kuliah (Matkul / Praktikum)" selected>Kuliah (Matkul / Praktikum)</option>
+                    <option value="Proyek Akhir / Skripsi">Proyek Akhir / Skripsi Coding</option>
+                  </select>
+                  <p data-error-for="level" class="hidden text-xs font-bold text-red-600 mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="order-deadline" class="block font-display font-bold text-sm mb-1.5">Target Deadline *</label>
+                  <input
+                    id="order-deadline"
+                    name="deadline"
+                    type="text"
+                    placeholder="Contoh: Besok jam 20.00 WIB"
+                    class="nb-input w-full px-3.5 py-2.5 text-sm"
+                  />
+                  <p data-error-for="deadline" class="hidden text-xs font-bold text-red-600 mt-1"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="order-subject" class="block font-display font-bold text-sm mb-1.5">
+                  Stack / Mata Kuliah / Topik Coding *
+                </label>
+                <input
+                  id="order-subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Contoh: Flutter Login + API / Klasifikasi Python / Arduino ESP32"
+                  class="nb-input w-full px-3.5 py-2.5 text-sm"
+                />
+                <p data-error-for="subject" class="hidden text-xs font-bold text-red-600 mt-1"></p>
+              </div>
+
+              <div>
+                <label for="order-notes" class="block font-display font-bold text-sm mb-1.5">
+                  Catatan / Ketentuan Tambahan (Opsional)
+                </label>
+                <textarea
+                  id="order-notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Misal: pakai Tailwind & PHP native, dataset CSV sudah ada, atau butuh simulasi Wokwi."
+                  class="nb-input w-full px-3.5 py-2.5 text-sm"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="submit" class="nb-btn bg-mint px-6 py-3 font-display font-bold text-base flex-1 min-w-[200px]">
+                  Kirim via WhatsApp Admin →
+                </button>
+                <button
+                  type="button"
+                  id="copy-order-btn"
+                  class="nb-btn bg-white px-4 py-3 font-display font-bold text-sm"
+                >
+                  Salin Teks
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live WhatsApp Message Preview -->
+          <div class="lg:col-span-5 nb-card bg-ink text-cream p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-cream/20">
+              <span class="font-mono text-xs uppercase font-bold text-sun">Live Preview Pesan WA</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-mint inline-block"></span>
+            </div>
+            <pre
+              id="wa-preview-text"
+              class="font-mono text-xs sm:text-sm whitespace-pre-wrap leading-relaxed text-cream/90 min-h-[200px]"
+            ></pre>
+            <div class="mt-5 pt-4 border-t-2 border-cream/20 text-xs font-mono text-cream/75 flex items-start gap-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0 text-sun mt-0.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>File soal, repo GitHub, dataset, atau skema rangkaian bisa langsung kamu lampirkan setelah chat WhatsApp terbuka.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-cream border-t-[3px] border-ink py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="w-8 h-8 bg-sun text-ink nb-border flex items-center justify-center font-display font-bold text-base">
+            B!
+          </span>
+          <span class="font-display font-bold text-xl">BantuIn.</span>
+        </div>
+        <p class="text-xs sm:text-sm text-cream/75 max-w-md">
+          Partner bantuan tugas pemrograman Web, Mobile Flutter, Python/ML, dan C++ Arduino IDE untuk siswa SMA/SMK &amp; mahasiswa.
+        </p>
+      </div>
+      <div class="text-xs font-mono text-cream/75 space-y-1">
+        <p>Operasional: Setiap Hari • 08.00 – 23.00 WIB</p>
+        <p>© 2026 BantuIn. Dibuat dengan Tailwind CSS v4 &amp; Native JS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Detail Modal -->
+  <div
+    id="service-modal"
+    class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] p-4 items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div id="service-modal-content" class="nb-card bg-white nb-shadow-lg max-w-lg w-full p-6 nb-pop-in"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="nb-toast-container" class="fixed bottom-5 right-5 z-50"></div>
+
+  <!-- Bundled Entry Script (kompatibel untuk file:// maupun HTTP server) -->
+  <script defer src="./src/bundle.js"></script>
+</body>
+</html>

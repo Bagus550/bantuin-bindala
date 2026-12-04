@@ -1,0 +1,22 @@
+{
+  "name": "landing-page-joki",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev:css": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./src/styles/output.css --watch",
+    "dev:js": "npx esbuild ./src/main.js --bundle --format=iife --outfile=./src/bundle.js --watch",
+    "build:css": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./src/styles/output.css --minify",
+    "build:js": "npx esbuild ./src/main.js --bundle --format=iife --minify --outfile=./src/bundle.js",
+    "build": "npm run build:css && npm run build:js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

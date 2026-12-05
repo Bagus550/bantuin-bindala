@@ -10,7 +10,7 @@ import {
 } from "../services/orderService.js";
 import { showToast } from "./toast.js";
 
-export function initOrderFormSection() {
+export function initOrderFormSection({ beforeSubmit } = {}) {
   const form = document.getElementById("order-form");
   const previewBox = document.getElementById("wa-preview-text");
   const copyBtn = document.getElementById("copy-order-btn");
@@ -72,6 +72,7 @@ export function initOrderFormSection() {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (beforeSubmit && !beforeSubmit()) return;
     clearErrors();
 
     const payload = getPayload();

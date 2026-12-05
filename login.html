@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masuk — BantuIn.</title>
+    <link rel="icon" type="image/x-icon" href="./src/assets/favicon.ico" />
+    <link rel="stylesheet" href="./src/styles/output.css" />
+  </head>
+  <body data-page="login" class="nb-grid-bg min-h-screen text-ink antialiased">
+    <header class="border-b-[3px] border-ink bg-cream/95">
+      <div class="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="./index.html" class="flex items-center gap-2.5 font-display text-2xl font-bold">
+          <img src="./src/assets/icon.png" alt="" class="h-10 w-10 object-contain" />
+          BantuIn.
+        </a>
+        <a href="./index.html" class="font-display text-sm font-bold underline decoration-2 underline-offset-4">
+          Kembali
+        </a>
+      </div>
+    </header>
+
+    <main class="mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-6xl items-center justify-center px-4 py-12">
+      <section class="nb-card nb-shadow-lg w-full max-w-md bg-white p-7 sm:p-9">
+        <span class="mb-4 inline-block bg-sun nb-border px-3 py-1 font-mono text-xs font-bold uppercase">
+          Akun BantuIn.
+        </span>
+        <h1 class="mb-2 font-display text-3xl font-bold">Masuk dulu, yuk.</h1>
+        <p class="mb-6 text-sm leading-relaxed text-ink/75">
+          Gunakan akun Google untuk mengakses dashboard dan melanjutkan pemesanan.
+        </p>
+        <button
+          type="button"
+          id="btn-google-login"
+          class="nb-btn flex w-full items-center justify-center gap-3 bg-white px-5 py-3 font-display font-bold"
+        >
+          <span aria-hidden="true" class="text-lg">G</span>
+          Masuk dengan Google
+        </button>
+        <p id="login-error" class="hidden mt-4 nb-border bg-rose-100 p-3 text-sm font-semibold text-rose-800" role="alert"></p>
+      </section>
+    </main>
+    <script defer src="./src/bundle.js"></script>
+  </body>
+</html>

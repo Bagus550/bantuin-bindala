@@ -5,14 +5,11 @@
  */
 
 import { formatRupiah } from "../services/estimatorService.js";
-import {
-  processFixedCheckout,
-  validateCheckoutCustomer,
-} from "../services/checkoutService.js";
+import { validateCheckoutCustomer } from "../services/checkoutService.js";
 import { getIcon } from "./icons.js";
 import { showToast } from "./toast.js";
 
-export function initCheckoutModal() {
+export function initCheckoutModal({ onCreateOrder } = {}) {
   const modal = document.getElementById("checkout-modal");
   const content = document.getElementById("checkout-modal-content");
   if (!modal || !content) return null;
@@ -185,32 +182,14 @@ export function initCheckoutModal() {
       if (submitBtn) submitBtn.disabled = true;
 
       try {
-        const { orderDraft, paymentResult } = await processFixedCheckout(
-          activeService,
-          customer,
-          quantity,
-        );
-        showToast(
-          `${paymentResult.message} (${orderDraft.orderId})`,
-          "success",
-        );
-
-        if (
-          paymentResult.mode === "snap_popup" &&
-          window.snap &&
-          paymentResult.snapToken
-        ) {
-          window.snap.pay(paymentResult.snapToken);
-        } else if (paymentResult.redirectUrl) {
-          window.open(
-            paymentResult.redirectUrl,
-            "_blank",
-            "noopener,noreferrer",
-          );
+        if (!onCreateOrder) {
+          throw new Error("Fitur pembuatan pesanan belum tersedia.");
         }
+        await onCreateOrder({ service: activeService, customer, quantity });
+        showToast("Pesanan dibuat. Silakan scan QRIS sebelum waktu habis.", "success");
         closeModal();
-      } catch {
-        showToast("Gagal memproses checkout. Coba lagi sebentar.", "warning");
+      } catch (error) {
+        showToast(error.message || "Gagal memproses checkout. Coba lagi sebentar.", "warning");
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }

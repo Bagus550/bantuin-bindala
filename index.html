@@ -26,7 +26,7 @@
     <!-- Compiled Tailwind CSS v4 -->
     <link rel="stylesheet" href="./src/styles/output.css" />
   </head>
-  <body class="nb-grid-bg text-ink antialiased overflow-x-hidden">
+  <body data-page="landing" class="nb-grid-bg text-ink antialiased overflow-x-hidden">
     <!-- Sticky Topbar Announcement -->
     <div
       class="bg-ink text-sun text-xs sm:text-sm font-mono py-2 px-4 text-center border-b-[3px] border-ink flex items-center justify-center gap-2"
@@ -108,8 +108,32 @@
         </nav>
 
         <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="btn-google-login"
+            class="nb-btn bg-white px-3.5 py-2 font-display font-bold text-sm inline-flex items-center gap-2"
+          >
+            <span>Masuk Google</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-open-dashboard"
+            class="hidden nb-btn flex h-11 w-11 items-center justify-center rounded-full bg-white p-1"
+            aria-label="Buka dashboard pesanan"
+            title="Dashboard pesanan"
+          >
+            <img
+              id="nav-user-avatar"
+              src=""
+              alt="Foto profil"
+              class="hidden h-full w-full rounded-full object-cover"
+            />
+            <span id="nav-user-fallback" class="hidden h-full w-full items-center justify-center rounded-full bg-sky font-display font-bold"></span>
+          </button>
           <a
             href="#konsultasi"
+            id="nav-consultation-link"
             class="hidden sm:inline-flex nb-btn bg-mint px-4 py-2 font-display font-bold text-sm items-center gap-2"
           >
             <span>Konsultasi Gratis</span>
@@ -135,6 +159,20 @@
         id="mobile-menu"
         class="hidden md:hidden bg-paper border-t-[3px] border-ink px-4 py-4 space-y-2"
       >
+        <button
+          type="button"
+          id="mobile-google-login"
+          class="w-full nb-btn bg-white px-4 py-2.5 font-display font-bold text-left"
+        >
+          Masuk dengan Google
+        </button>
+        <button
+          type="button"
+          id="mobile-open-dashboard"
+          class="hidden w-full nb-btn bg-sky px-4 py-2.5 font-display font-bold text-left"
+        >
+          Dashboard Pesanan Saya
+        </button>
         <a
           href="#layanan"
           class="block nb-border bg-white px-4 py-2.5 font-display font-bold"
@@ -162,6 +200,7 @@
         >
         <a
           href="#konsultasi"
+          id="mobile-consultation-link"
           class="block nb-btn bg-mint px-4 py-2.5 font-display font-bold text-center"
         >
           Konsultasi Gratis ↗
@@ -1041,7 +1080,7 @@
     <!-- Toast Notification Container -->
     <div id="nb-toast-container" class="fixed bottom-5 right-5 z-50"></div>
 
-    <!-- Bundled Entry Script (kompatibel untuk file:// maupun HTTP server) -->
+    <!-- Bundled app entry -->
     <script defer src="./src/bundle.js"></script>
   </body>
 </html>

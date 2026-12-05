@@ -79,8 +79,8 @@ landing-page-joki/
 ## 🚀 Cara Menjalankan & Build
 
 ### Prasyarat
-- **Node.js** (disarankan v18+) dan **npm** (jika ingin mengubah kode sumber dan melakukan build ulang).
-- File `index.html` sudah menggunakan hasil bundle (`src/bundle.js`) dan CSS terkompilasi (`src/styles/output.css`), sehingga **bisa langsung dibuka di browser (`file://`)** maupun dijalankan lewat server lokal.
+- **Node.js 22+** dan **npm** untuk frontend serta backend.
+- File `index.html` menggunakan hasil bundle (`src/bundle.js`) dan CSS terkompilasi (`src/styles/output.css`). Karena Firebase popup dan API memerlukan origin web, jalankan melalui server lokal HTTP.
 
 ### 1. Instalasi Dependensi
 ```bash
@@ -106,6 +106,18 @@ Gunakan salah satu cara berikut pada terminal di root folder proyek:
   npx serve .
   ```
 - Atau menggunakan ekstensi **Live Server** di VS Code pada file `index.html`.
+
+## Login, Dashboard & QRIS
+
+1. Aktifkan provider **Google** di Firebase Authentication dan daftarkan domain `localhost`. Isi konfigurasi Firebase Web di `src/services/authService.js` (atau set `window.BANTUIN_FIREBASE_CONFIG` sebelum bundle dimuat).
+2. Salin `server/.env.example` menjadi `server/.env`, lalu isi kredensial MySQL, `JWT_SECRET` acak yang panjang, URL gambar QRIS statis, dan origin frontend. TLS MySQL aktif secara default dan memverifikasi sertifikat; bila hosting memberikan CA, atur `DB_SSL_CA_PATH` ke file CA tersebut. Untuk MySQL lokal Laragon saja, gunakan `DB_SSL=false` dan `DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true`; backend menolak opsi public-key retrieval untuk host non-lokal. Simpan service account Firebase Admin di `server/serviceAccountKey.json`; file ini diabaikan Git.
+3. Buat skema database: `mysql -u root -p < server/schema.sql`.
+4. Jalankan backend: `cd server`, `npm install`, lalu `npm start`.
+5. Di root proyek jalankan `npm run build`, lalu sajikan folder lewat HTTP, misalnya `npx serve . -l 5173`. Atur `ALLOWED_ORIGIN` di server agar sesuai origin frontend. Jika backend berada di host lain, set `window.BANTUIN_API_BASE` ke URL `/api` sebelum `src/bundle.js`.
+
+`index.html` adalah landing page, `login.html` adalah halaman masuk, dan `dashboard.html` adalah dashboard terpisah. Checkout dan pengiriman order konsultasi mengarahkan pengguna yang belum login ke halaman masuk. Login berhasil membuka dashboard; tautan di dashboard mengembalikan pengguna ke landing page untuk memilih paket.
+
+Checkout membuat order dan memulai sesi QRIS saat QR ditampilkan. Sesi berlaku 60 detik, disusul cooldown 120 detik. Konfirmasi pelanggan mengubah status ke `WAITING_VERIFICATION` untuk diperiksa admin, bukan mengonfirmasi pembayaran secara otomatis.
 
 ---
 

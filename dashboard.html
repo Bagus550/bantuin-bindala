@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Pesanan — BantuIn.</title>
+    <link rel="icon" type="image/x-icon" href="./src/assets/favicon.ico" />
+    <link rel="stylesheet" href="./src/styles/output.css" />
+  </head>
+  <body data-page="dashboard" class="nb-grid-bg min-h-screen text-ink antialiased">
+    <header class="sticky top-0 z-30 border-b-[3px] border-ink bg-cream/95">
+      <div class="mx-auto flex min-h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="./index.html" class="flex shrink-0 items-center gap-2.5 font-display text-2xl font-bold">
+          <img src="./src/assets/icon.png" alt="" class="h-10 w-10 object-contain" />
+          BantuIn.
+        </a>
+        <a href="./index.html#layanan" class="nb-btn bg-sun px-3 py-2 text-center font-display text-xs font-bold sm:px-4 sm:text-sm">
+          ← Kembali
+        </a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <div class="nb-card nb-shadow mb-8 bg-sun p-6 sm:p-8">
+        <span class="inline-block bg-white nb-border px-3 py-1 font-mono text-xs font-bold uppercase">
+          Area Pelanggan
+        </span>
+        <h1 class="mt-4 font-display text-3xl font-bold sm:text-4xl">Dashboard Pesanan</h1>
+        <p class="mt-2 max-w-2xl text-sm text-ink/75 sm:text-base">
+          Pantau status pembayaran dan riwayat pesananmu di sini.
+        </p>
+      </div>
+      <div id="user-dashboard-container"></div>
+    </main>
+    <script defer src="./src/bundle.js"></script>
+  </body>
+</html>

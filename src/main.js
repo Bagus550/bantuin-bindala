@@ -15,6 +15,108 @@ import { initCheckoutModal } from "./components/checkoutModal.js";
 import { getIcon } from "./components/icons.js";
 import { initScrollEffects } from "./components/scrollEffects.js";
 import { showToast } from "./components/toast.js";
+import {
+  apiFetch,
+  getToken,
+  loginWithGoogle,
+  onAuthChange,
+} from "./services/authService.js";
+import { renderUserDashboard } from "./components/userDashboard.js";
+import { openQrisTimerModal } from "./components/qrisTimerModal.js";
+
+const dashboardEl = document.getElementById("user-dashboard-container");
+const currentPage = document.body.dataset.page || "landing";
+const loginTriggerBtn = document.getElementById("btn-google-login");
+const loginMobileBtn = document.getElementById("mobile-google-login");
+const dashboardTriggerBtn = document.getElementById("btn-open-dashboard");
+const dashboardMobileBtn = document.getElementById("mobile-open-dashboard");
+const navUserAvatar = document.getElementById("nav-user-avatar");
+const navUserFallback = document.getElementById("nav-user-fallback");
+const navConsultationLink = document.getElementById("nav-consultation-link");
+const mobileConsultationLink = document.getElementById("mobile-consultation-link");
+
+navUserAvatar?.addEventListener("error", () => {
+  navUserAvatar.style.display = "none";
+  if (navUserFallback) navUserFallback.style.display = "inline-flex";
+});
+
+async function handleGoogleLogin() {
+  if (currentPage !== "login") {
+    window.location.href = "./login.html";
+    return;
+  }
+
+  try {
+    await loginWithGoogle();
+  } catch (err) {
+    if (err.code !== "auth/popup-closed-by-user") {
+      const errorEl = document.getElementById("login-error");
+      if (errorEl) {
+        errorEl.textContent = err.message || "Gagal login dengan Google.";
+        errorEl.classList.remove("hidden");
+      } else {
+        alert(err.message || "Gagal login dengan Google.");
+      }
+    }
+  }
+}
+
+loginTriggerBtn?.addEventListener("click", handleGoogleLogin);
+loginMobileBtn?.addEventListener("click", handleGoogleLogin);
+
+function openDashboard() {
+  const mobileMenu = document.getElementById("mobile-menu");
+  const menuToggle = document.getElementById("mobile-menu-toggle");
+  mobileMenu?.classList.add("hidden");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  window.location.href = "./dashboard.html";
+}
+
+dashboardTriggerBtn?.addEventListener("click", openDashboard);
+dashboardMobileBtn?.addEventListener("click", openDashboard);
+
+onAuthChange((user) => {
+  if (currentPage === "login" && user) {
+    window.location.replace("./dashboard.html");
+    return;
+  }
+  if (currentPage === "dashboard" && !user) {
+    window.location.replace("./login.html");
+    return;
+  }
+
+  if (loginTriggerBtn) loginTriggerBtn.style.display = user ? "none" : "inline-flex";
+  if (loginMobileBtn) loginMobileBtn.style.display = user ? "none" : "block";
+  if (dashboardTriggerBtn) dashboardTriggerBtn.style.display = user ? "flex" : "none";
+  if (dashboardMobileBtn) dashboardMobileBtn.style.display = user ? "block" : "none";
+  if (navConsultationLink) navConsultationLink.style.display = user ? "none" : "";
+  if (mobileConsultationLink) mobileConsultationLink.style.display = user ? "none" : "";
+
+  if (navUserAvatar) {
+    if (user?.avatar_url) {
+      navUserAvatar.alt = `Foto profil ${user.name || "pengguna"}`;
+      navUserAvatar.src = user.avatar_url;
+      navUserAvatar.style.display = "block";
+      if (navUserFallback) navUserFallback.style.display = "none";
+    } else {
+      navUserAvatar.removeAttribute("src");
+      navUserAvatar.style.display = "none";
+      if (navUserFallback) {
+        navUserFallback.textContent = user?.name?.trim()?.[0]?.toUpperCase() || "U";
+        navUserFallback.style.display = user ? "inline-flex" : "none";
+      }
+    }
+  }
+  if (dashboardEl && user) {
+    renderUserDashboard(dashboardEl, "ALL");
+  }
+});
+
+function requireLogin() {
+  if (getToken()) return true;
+  window.location.href = "./login.html";
+  return false;
+}
 
 function renderWorkflowSteps() {
   const container = document.getElementById("workflow-grid");
@@ -61,14 +163,52 @@ function renderTestimonials() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (currentPage !== "landing") return;
+
   initNavbar();
   initScrollEffects();
   renderWorkflowSteps();
   renderTestimonials();
   initFaqSection();
 
-  const orderController = initOrderFormSection();
-  const checkoutController = initCheckoutModal();
+  const orderController = initOrderFormSection({ beforeSubmit: requireLogin });
+  const checkoutController = initCheckoutModal({
+    async onCreateOrder({ service, customer, quantity }) {
+      if (!getToken()) {
+        window.location.href = "./login.html";
+        throw new Error("Sesi login berakhir. Silakan masuk kembali.");
+      }
+
+      const { order } = await apiFetch("/orders", {
+        method: "POST",
+        body: JSON.stringify({
+          serviceName: service.title,
+          packageName: service.sku,
+          notes: [
+            `Nama: ${customer.name}`,
+            `Kontak: ${customer.contact}`,
+            `Deadline: ${customer.deadline}`,
+            customer.notes,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+          amount: Number(service.price) * quantity,
+        }),
+      });
+      const session = await apiFetch(
+        `/orders/${encodeURIComponent(order.order_code)}/qris-session`,
+        { method: "POST" },
+      );
+
+      openQrisTimerModal({
+        order: session.order,
+        qris: session.qris,
+        onConfirmed: () => {
+          window.location.href = "./dashboard.html";
+        },
+      });
+    },
+  });
 
   const calculatorController = initCalculatorSection({
     onApplyEstimate: ({ estimate, levelLabel }) => {
@@ -81,6 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initServicesSection({
     onCheckoutFixed: (service) => {
+      if (!requireLogin()) return;
       checkoutController?.open(service);
     },
     onCalculateCustom: (service) => {
@@ -96,6 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     },
     onConsultCustom: (service) => {
+      if (!requireLogin()) return;
       orderController?.prefillService(service.title);
     },
   });

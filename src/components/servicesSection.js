@@ -60,7 +60,7 @@ export function initServicesSection({
   const openModal = (service) => {
     if (!modal || !modalContent) return;
     const isFixed = service.pricingType === "fixed";
-    const priceLabel = isFixed ? "Harga Tetap" : "Mulai Dari";
+    const priceLabel = isFixed ? "Paket Gacor" : "Mulai Dari";
     const formattedPrice = formatRupiah(
       isFixed ? service.price : service.priceStart,
     );
@@ -162,7 +162,7 @@ export function initServicesSection({
     gridContainer.innerHTML = filtered
       .map((service) => {
         const isFixed = service.pricingType === "fixed";
-        const priceLabel = isFixed ? "Harga Tetap" : "Mulai dari";
+        const priceLabel = isFixed ? "Paket Gacor" : "Mulai dari";
         const formattedPrice = formatRupiah(
           isFixed ? service.price : service.priceStart,
         );

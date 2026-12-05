@@ -56,7 +56,7 @@ export function initOrderFormSection() {
       ...payload,
       name: payload.name || 'Nama Kamu',
       contact: payload.contact || '08xxxxxxxxxx',
-      subject: payload.subject || 'Judul Tugas / Mata Kuliah',
+      subject: payload.subject || 'Tech Stack / Topik Proyek',
       deadline: payload.deadline || 'Segera',
     });
   };

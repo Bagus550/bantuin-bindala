@@ -26,7 +26,7 @@ export function initCalculatorSection({ onApplyEstimate }) {
   if (!levelsContainer || !taskSelect || !volumeInput) return;
 
   const state = {
-    levelId: CALCULATOR_CONFIG.levels[1].id, // Default: Kuliah
+    levelId: CALCULATOR_CONFIG.levels[1].id, // Default: Ngebut / Bisnis & UMKM
     taskTypeId: CALCULATOR_CONFIG.taskTypes[0].id,
     volume: CALCULATOR_CONFIG.taskTypes[0].defaultVol,
     urgencyId: CALCULATOR_CONFIG.urgencies[0].id,
@@ -158,7 +158,7 @@ export function initCalculatorSection({ onApplyEstimate }) {
     const levelObj = CALCULATOR_CONFIG.levels.find((l) => l.id === state.levelId);
     onApplyEstimate?.({
       estimate: latestEstimate,
-      levelLabel: levelObj?.label || 'Kuliah (D3/S1)',
+      levelLabel: levelObj?.label || 'Ngebut / Bisnis & UMKM',
     });
   });
 

@@ -40,7 +40,7 @@ export function initCheckoutModal() {
       <div class="flex items-start justify-between gap-4 mb-4">
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-block px-3 py-1 text-xs font-mono font-bold uppercase nb-border bg-mint">
-            Harga Tetap
+            Paket Gacor
           </span>
           <span class="inline-block px-2.5 py-1 text-xs font-mono font-bold nb-border bg-paper">
             SKU: ${service.sku}

@@ -22,11 +22,11 @@ export function validateOrderPayload(payload) {
   }
 
   if (!payload.level) {
-    errors.level = 'Pilih jenjang pendidikan terlebih dahulu.';
+    errors.level = 'Pilih skala proyek terlebih dahulu.';
   }
 
   if (!payload.subject || payload.subject.trim().length < 3) {
-    errors.subject = 'Tuliskan mata pelajaran / mata kuliah / stack pemrograman.';
+    errors.subject = 'Tuliskan tech stack atau topik proyek pemrograman.';
   }
 
   if (!payload.deadline) {
@@ -46,13 +46,13 @@ export function validateOrderPayload(payload) {
  */
 export function formatOrderMessage(payload) {
   const lines = [
-    `Halo admin *${BRAND_CONFIG.name}*! Saya mau konsultasi tugas coding:`,
+    `Halo admin *${BRAND_CONFIG.name}*! Saya mau konsultasi proyek coding:`,
     '',
     `• *Nama:* ${payload.name.trim()}`,
     `• *Kontak:* ${payload.contact.trim()}`,
-    `• *Jenjang:* ${payload.level}`,
-    `• *Stack / Matkul / Topik:* ${payload.subject.trim()}`,
-    `• *Deadline:* ${payload.deadline}`,
+    `• *Skala Proyek:* ${payload.level}`,
+    `• *Stack / Topik:* ${payload.subject.trim()}`,
+    `• *Target Selesai:* ${payload.deadline}`,
   ];
 
   if (payload.serviceInterest) {

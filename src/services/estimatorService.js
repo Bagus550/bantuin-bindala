@@ -22,7 +22,7 @@ export function formatRupiah(amount) {
 /**
  * Menghitung rentang estimasi harga & durasi berdasarkan input pengguna.
  * @param {Object} params
- * @param {string} params.levelId - 'sma' | 'kuliah' | 'tugas-akhir'
+ * @param {string} params.levelId - 'starter' | 'standard' | 'custom-pro'
  * @param {string} params.taskTypeId - 'makalah' | 'soal' | 'ppt' | 'coding'
  * @param {number} params.volume - Jumlah halaman/soal/slide/modul
  * @param {string} params.urgencyId - 'reguler' | 'kilat' | 'super-kilat'
@@ -67,7 +67,7 @@ export function calculateEstimate({ levelId, taskTypeId, volume, urgencyId, extr
     .filter(Boolean);
 
   const summaryText = [
-    `Jenjang: ${level.label}`,
+    `Skala: ${level.label}`,
     `Jenis: ${taskType.label} (${safeVolume} ${taskType.unitLabel})`,
     `Urgensi: ${urgency.label}`,
     extraLabels.length > 0 ? `Tambahan: ${extraLabels.join(', ')}` : null,

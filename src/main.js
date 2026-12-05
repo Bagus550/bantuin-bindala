@@ -5,19 +5,19 @@
  * dan form konsultasi admin.
  */
 
-import { TESTIMONIALS, WORKFLOW_STEPS } from './data/catalog.js';
-import { initNavbar } from './components/navbar.js';
-import { initServicesSection } from './components/servicesSection.js';
-import { initCalculatorSection } from './components/calculatorSection.js';
-import { initFaqSection } from './components/faqSection.js';
-import { initOrderFormSection } from './components/orderFormSection.js';
-import { initCheckoutModal } from './components/checkoutModal.js';
-import { getIcon } from './components/icons.js';
-import { initScrollEffects } from './components/scrollEffects.js';
-import { showToast } from './components/toast.js';
+import { TESTIMONIALS, WORKFLOW_STEPS } from "./data/catalog.js";
+import { initNavbar } from "./components/navbar.js";
+import { initServicesSection } from "./components/servicesSection.js";
+import { initCalculatorSection } from "./components/calculatorSection.js";
+import { initFaqSection } from "./components/faqSection.js";
+import { initOrderFormSection } from "./components/orderFormSection.js";
+import { initCheckoutModal } from "./components/checkoutModal.js";
+import { getIcon } from "./components/icons.js";
+import { initScrollEffects } from "./components/scrollEffects.js";
+import { showToast } from "./components/toast.js";
 
 function renderWorkflowSteps() {
-  const container = document.getElementById('workflow-grid');
+  const container = document.getElementById("workflow-grid");
   if (!container) return;
 
   container.innerHTML = WORKFLOW_STEPS.map(
@@ -31,12 +31,12 @@ function renderWorkflowSteps() {
         <p class="text-sm text-ink/85 leading-relaxed">${item.description}</p>
       </div>
     </div>
-  `
-  ).join('');
+  `,
+  ).join("");
 }
 
 function renderTestimonials() {
-  const container = document.getElementById('testimonial-grid');
+  const container = document.getElementById("testimonial-grid");
   if (!container) return;
 
   container.innerHTML = TESTIMONIALS.map(
@@ -46,7 +46,7 @@ function renderTestimonials() {
         <div class="flex items-center justify-between gap-2 mb-4">
           <span class="bg-ink text-sun px-2.5 py-1 font-mono text-xs font-bold uppercase">${t.tag}</span>
           <span class="inline-flex items-center gap-0.5 text-ink" aria-label="Rating ${t.rating} dari 5">
-            ${getIcon('star').repeat(t.rating)}
+            ${getIcon("star").repeat(t.rating)}
           </span>
         </div>
         <p class="text-sm md:text-base font-medium leading-relaxed mb-5">“${t.quote}”</p>
@@ -56,11 +56,11 @@ function renderTestimonials() {
         <p class="text-xs font-mono text-ink/75">${t.role}</p>
       </div>
     </article>
-  `
-  ).join('');
+  `,
+  ).join("");
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
   initScrollEffects();
   renderWorkflowSteps();
@@ -87,8 +87,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (service.calcPreset) {
         calculatorController?.selectTaskType(service.calcPreset);
       }
-      document.getElementById('kalkulator')?.scrollIntoView({ behavior: 'smooth' });
-      showToast(`Kalkulator diset ke "${service.title}". Atur kebutuhanmu di bawah!`, 'info');
+      document
+        .getElementById("kalkulator")
+        ?.scrollIntoView({ behavior: "smooth" });
+      showToast(
+        `Kalkulator diset ke "${service.title}". Atur kebutuhanmu di bawah!`,
+        "info",
+      );
     },
     onConsultCustom: (service) => {
       orderController?.prefillService(service.title);

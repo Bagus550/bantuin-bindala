@@ -10,14 +10,14 @@ let toastTimer = null;
  * @param {string} message
  * @param {'success' | 'info' | 'warning'} variant
  */
-export function showToast(message, variant = 'success') {
-  const container = document.getElementById('nb-toast-container');
+export function showToast(message, variant = "success") {
+  const container = document.getElementById("nb-toast-container");
   if (!container) return;
 
   const bgMap = {
-    success: 'bg-mint',
-    info: 'bg-sun',
-    warning: 'bg-pink',
+    success: "bg-mint",
+    info: "bg-sun",
+    warning: "bg-pink",
   };
 
   const bgClass = bgMap[variant] || bgMap.success;
@@ -34,6 +34,6 @@ export function showToast(message, variant = 'success') {
   }
 
   toastTimer = setTimeout(() => {
-    container.innerHTML = '';
+    container.innerHTML = "";
   }, 3500);
 }

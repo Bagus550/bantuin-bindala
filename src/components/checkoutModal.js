@@ -4,31 +4,34 @@
  * terhubung ke checkoutService & paymentGatewayAdapter agar siap integrasi Payment Gateway.
  */
 
-import { formatRupiah } from '../services/estimatorService.js';
-import { processFixedCheckout, validateCheckoutCustomer } from '../services/checkoutService.js';
-import { getIcon } from './icons.js';
-import { showToast } from './toast.js';
+import { formatRupiah } from "../services/estimatorService.js";
+import {
+  processFixedCheckout,
+  validateCheckoutCustomer,
+} from "../services/checkoutService.js";
+import { getIcon } from "./icons.js";
+import { showToast } from "./toast.js";
 
 export function initCheckoutModal() {
-  const modal = document.getElementById('checkout-modal');
-  const content = document.getElementById('checkout-modal-content');
+  const modal = document.getElementById("checkout-modal");
+  const content = document.getElementById("checkout-modal-content");
   if (!modal || !content) return null;
 
   let activeService = null;
   let quantity = 1;
 
   const closeModal = () => {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
     activeService = null;
   };
 
-  modal.addEventListener('click', (e) => {
+  modal.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) {
       closeModal();
     }
   });
@@ -52,7 +55,7 @@ export function initCheckoutModal() {
           class="nb-btn bg-white w-9 h-9 flex items-center justify-center"
           aria-label="Tutup modal checkout"
         >
-          ${getIcon('close')}
+          ${getIcon("close")}
         </button>
       </div>
 
@@ -66,12 +69,12 @@ export function initCheckoutModal() {
             .map(
               (f) => `
             <li class="flex items-start gap-2 text-xs sm:text-sm font-medium">
-              <span class="inline-flex items-center justify-center w-4 h-4 bg-mint nb-border shrink-0 mt-0.5">${getIcon('check')}</span>
+              <span class="inline-flex items-center justify-center w-4 h-4 bg-mint nb-border shrink-0 mt-0.5">${getIcon("check")}</span>
               <span>${f}</span>
             </li>
-          `
+          `,
             )
-            .join('')}
+            .join("")}
         </ul>
       </div>
 
@@ -122,35 +125,40 @@ export function initCheckoutModal() {
       </form>
     `;
 
-    document.getElementById('close-checkout-modal')?.addEventListener('click', closeModal);
+    document
+      .getElementById("close-checkout-modal")
+      ?.addEventListener("click", closeModal);
 
     const updateTotalUI = () => {
-      const qtyEl = document.getElementById('co-qty-val');
-      const totalEl = document.getElementById('co-total-price');
+      const qtyEl = document.getElementById("co-qty-val");
+      const totalEl = document.getElementById("co-total-price");
       if (qtyEl) qtyEl.textContent = String(quantity);
-      if (totalEl) totalEl.textContent = formatRupiah((Number(service.price) || 0) * quantity);
+      if (totalEl)
+        totalEl.textContent = formatRupiah(
+          (Number(service.price) || 0) * quantity,
+        );
     };
 
-    document.getElementById('co-qty-dec')?.addEventListener('click', () => {
+    document.getElementById("co-qty-dec")?.addEventListener("click", () => {
       if (quantity > 1) {
         quantity -= 1;
         updateTotalUI();
       }
     });
 
-    document.getElementById('co-qty-inc')?.addEventListener('click', () => {
+    document.getElementById("co-qty-inc")?.addEventListener("click", () => {
       if (quantity < 10) {
         quantity += 1;
         updateTotalUI();
       }
     });
 
-    const form = document.getElementById('checkout-form');
-    form?.addEventListener('submit', async (e) => {
+    const form = document.getElementById("checkout-form");
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      form.querySelectorAll('[data-co-error]').forEach((el) => {
-        el.textContent = '';
-        el.classList.add('hidden');
+      form.querySelectorAll("[data-co-error]").forEach((el) => {
+        el.textContent = "";
+        el.classList.add("hidden");
       });
 
       const customer = {
@@ -166,28 +174,43 @@ export function initCheckoutModal() {
           const errEl = form.querySelector(`[data-co-error="${field}"]`);
           if (errEl) {
             errEl.textContent = msg;
-            errEl.classList.remove('hidden');
+            errEl.classList.remove("hidden");
           }
         });
-        showToast('Lengkapi data checkout terlebih dahulu ya!', 'warning');
+        showToast("Lengkapi data checkout terlebih dahulu ya!", "warning");
         return;
       }
 
-      const submitBtn = document.getElementById('co-submit-btn');
+      const submitBtn = document.getElementById("co-submit-btn");
       if (submitBtn) submitBtn.disabled = true;
 
       try {
-        const { orderDraft, paymentResult } = await processFixedCheckout(activeService, customer, quantity);
-        showToast(`${paymentResult.message} (${orderDraft.orderId})`, 'success');
+        const { orderDraft, paymentResult } = await processFixedCheckout(
+          activeService,
+          customer,
+          quantity,
+        );
+        showToast(
+          `${paymentResult.message} (${orderDraft.orderId})`,
+          "success",
+        );
 
-        if (paymentResult.mode === 'snap_popup' && window.snap && paymentResult.snapToken) {
+        if (
+          paymentResult.mode === "snap_popup" &&
+          window.snap &&
+          paymentResult.snapToken
+        ) {
           window.snap.pay(paymentResult.snapToken);
         } else if (paymentResult.redirectUrl) {
-          window.open(paymentResult.redirectUrl, '_blank', 'noopener,noreferrer');
+          window.open(
+            paymentResult.redirectUrl,
+            "_blank",
+            "noopener,noreferrer",
+          );
         }
         closeModal();
       } catch {
-        showToast('Gagal memproses checkout. Coba lagi sebentar.', 'warning');
+        showToast("Gagal memproses checkout. Coba lagi sebentar.", "warning");
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -199,8 +222,8 @@ export function initCheckoutModal() {
       activeService = service;
       quantity = 1;
       renderModal(service);
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     },
   };
 }

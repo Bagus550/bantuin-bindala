@@ -22,7 +22,7 @@ const ICONS = {
  * @param {string} [extraClass]
  * @returns {string}
  */
-export function getIcon(name, extraClass = '') {
+export function getIcon(name, extraClass = "") {
   const svg = ICONS[name] || ICONS.sparkles;
   if (!extraClass) return svg;
   return svg.replace('class="', `class="${extraClass} `);

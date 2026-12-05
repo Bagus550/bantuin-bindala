@@ -3,7 +3,7 @@
  * Pure logic untuk validasi form konsultasi/order dan pembentukan URL WhatsApp.
  */
 
-import { BRAND_CONFIG } from '../data/catalog.js';
+import { BRAND_CONFIG } from "../data/catalog.js";
 
 /**
  * Validasi payload order dari form konsultasi.
@@ -14,23 +14,24 @@ export function validateOrderPayload(payload) {
   const errors = {};
 
   if (!payload.name || payload.name.trim().length < 2) {
-    errors.name = 'Nama minimal 2 karakter ya.';
+    errors.name = "Nama minimal 2 karakter ya.";
   }
 
   if (!payload.contact || payload.contact.trim().length < 6) {
-    errors.contact = 'Masukkan nomor WhatsApp atau username Telegram yang aktif.';
+    errors.contact =
+      "Masukkan nomor WhatsApp atau username Telegram yang aktif.";
   }
 
   if (!payload.level) {
-    errors.level = 'Pilih skala proyek terlebih dahulu.';
+    errors.level = "Pilih skala proyek terlebih dahulu.";
   }
 
   if (!payload.subject || payload.subject.trim().length < 3) {
-    errors.subject = 'Tuliskan tech stack atau topik proyek pemrograman.';
+    errors.subject = "Tuliskan tech stack atau topik proyek pemrograman.";
   }
 
   if (!payload.deadline) {
-    errors.deadline = 'Tentukan tanggal/waktu deadline.';
+    errors.deadline = "Tentukan tanggal/waktu deadline.";
   }
 
   return {
@@ -47,7 +48,7 @@ export function validateOrderPayload(payload) {
 export function formatOrderMessage(payload) {
   const lines = [
     `Halo admin *${BRAND_CONFIG.name}*! Saya mau konsultasi proyek coding:`,
-    '',
+    "",
     `• *Nama:* ${payload.name.trim()}`,
     `• *Kontak:* ${payload.contact.trim()}`,
     `• *Skala Proyek:* ${payload.level}`,
@@ -67,8 +68,8 @@ export function formatOrderMessage(payload) {
     lines.push(`• *Detail Tambahan:* ${payload.notes.trim()}`);
   }
 
-  lines.push('', 'Mohon info ketersediaan tutornya ya. Terima kasih!');
-  return lines.join('\n');
+  lines.push("", "Mohon info ketersediaan tutornya ya. Terima kasih!");
+  return lines.join("\n");
 }
 
 /**

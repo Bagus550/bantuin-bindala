@@ -4,8 +4,8 @@
  * dan pembuatan struktur OrderDraft standar yang kompatibel dengan Payment Gateway.
  */
 
-import { PAYMENT_CONFIG } from '../data/catalog.js';
-import { initiatePayment } from './paymentGatewayAdapter.js';
+import { PAYMENT_CONFIG } from "../data/catalog.js";
+import { initiatePayment } from "./paymentGatewayAdapter.js";
 
 /**
  * Menghasilkan ID pesanan unik dengan format BNT-YYYYMMDD-XXXX.
@@ -15,9 +15,9 @@ export function generateOrderId() {
   const now = new Date();
   const datePart = [
     now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, '0'),
-    String(now.getDate()).padStart(2, '0'),
-  ].join('');
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("");
   const randPart = String(Math.floor(1000 + Math.random() * 9000));
   return `BNT-${datePart}-${randPart}`;
 }
@@ -31,13 +31,14 @@ export function validateCheckoutCustomer(customer) {
   const errors = {};
 
   if (!customer.name || customer.name.trim().length < 2) {
-    errors.name = 'Nama minimal 2 karakter.';
+    errors.name = "Nama minimal 2 karakter.";
   }
   if (!customer.contact || customer.contact.trim().length < 6) {
-    errors.contact = 'Masukkan No. WhatsApp atau email aktif untuk pengiriman file.';
+    errors.contact =
+      "Masukkan No. WhatsApp atau email aktif untuk pengiriman file.";
   }
   if (!customer.deadline || customer.deadline.trim().length < 2) {
-    errors.deadline = 'Isi target deadline pengerjaan.';
+    errors.deadline = "Isi target deadline pengerjaan.";
   }
 
   return {
@@ -62,18 +63,18 @@ export function createOrderDraft(service, customer, quantity = 1) {
     sku: service.sku || service.id.toUpperCase(),
     productId: service.id,
     title: service.title,
-    pricingType: 'fixed',
+    pricingType: "fixed",
     unitPrice,
     quantity: qty,
     totalAmount: unitPrice * qty,
     currency: PAYMENT_CONFIG.currency,
     paymentProvider: PAYMENT_CONFIG.activeProvider,
-    status: 'pending_payment',
+    status: "pending_payment",
     customer: {
       name: customer.name.trim(),
       contact: customer.contact.trim(),
       deadline: customer.deadline.trim(),
-      notes: (customer.notes || '').trim(),
+      notes: (customer.notes || "").trim(),
     },
     createdAt: new Date().toISOString(),
   };

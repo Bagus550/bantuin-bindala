@@ -98,6 +98,37 @@
   box-shadow: 5px 5px 0px #121212;
 }
 
+.calc-tooltip-wrap {
+  position: relative;
+}
+
+.calc-tooltip {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  z-index: 50;
+  width: min(16rem, calc(100vw - 3rem));
+  padding: 0.75rem;
+  border: 3px solid #121212;
+  background: #121212;
+  color: #FFFDF5;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.6;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
+  pointer-events: none;
+}
+
+.calc-tooltip.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
 /* Academic Notebook Grid Background */
 .nb-grid-bg {
   background-color: #FFFDF5;

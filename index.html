@@ -621,11 +621,13 @@
                   >
                     3. Perkiraan Jumlah
                   </label>
-                  <span class="relative inline-flex group">
+                  <span class="relative inline-flex calc-tooltip-wrap">
                     <button
                       type="button"
+                      id="calc-volume-info"
                       aria-label="Info perkiraan jumlah"
                       aria-describedby="calc-volume-tooltip"
+                      aria-expanded="false"
                       class="bg-sun nb-border inline-flex h-6 w-6 items-center justify-center font-mono text-xs font-bold"
                     >
                       !
@@ -633,7 +635,7 @@
                     <span
                       id="calc-volume-tooltip"
                       role="tooltip"
-                      class="hidden group-hover:block group-focus-within:block absolute left-0 top-full z-20 mt-2 w-64 bg-ink p-3 font-sans text-xs font-medium leading-relaxed text-cream nb-border"
+                      class="calc-tooltip"
                     >
                       Hitung halaman atau fitur (pilih salah satu). Contoh: 4
                       halaman isi 4, atau 4 fitur isi 4. Kalau proyek campuran,

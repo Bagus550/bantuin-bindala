@@ -28,6 +28,36 @@ export function initCalculatorSection({ onApplyEstimate }) {
 
   if (!levelsContainer || !taskSelect || !volumeInput) return;
 
+  const volumeInfoButton = document.getElementById("calc-volume-info");
+  const volumeTooltip = document.getElementById("calc-volume-tooltip");
+
+  if (volumeInfoButton && volumeTooltip) {
+    const tooltipWrapper = volumeInfoButton.closest(".calc-tooltip-wrap");
+    const setTooltipOpen = (open) => {
+      volumeTooltip.classList.toggle("is-open", open);
+      volumeInfoButton.setAttribute("aria-expanded", String(open));
+    };
+
+    tooltipWrapper?.addEventListener("mouseenter", () => setTooltipOpen(true));
+    tooltipWrapper?.addEventListener("mouseleave", () => setTooltipOpen(false));
+    volumeInfoButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setTooltipOpen(volumeInfoButton.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!volumeTooltip.contains(event.target) && event.target !== volumeInfoButton) {
+        setTooltipOpen(false);
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setTooltipOpen(false);
+        volumeInfoButton.blur();
+      }
+    });
+  }
+
   const state = {
     levelId: CALCULATOR_CONFIG.levels[1].id, // Default: Ngebut / Bisnis & UMKM
     taskTypeId: CALCULATOR_CONFIG.taskTypes[0].id,

@@ -32,14 +32,11 @@ export function initCalculatorSection({ onApplyEstimate }) {
   const volumeTooltip = document.getElementById("calc-volume-tooltip");
 
   if (volumeInfoButton && volumeTooltip) {
-    const tooltipWrapper = volumeInfoButton.closest(".calc-tooltip-wrap");
     const setTooltipOpen = (open) => {
       volumeTooltip.classList.toggle("is-open", open);
       volumeInfoButton.setAttribute("aria-expanded", String(open));
     };
 
-    tooltipWrapper?.addEventListener("mouseenter", () => setTooltipOpen(true));
-    tooltipWrapper?.addEventListener("mouseleave", () => setTooltipOpen(false));
     volumeInfoButton.addEventListener("click", (event) => {
       event.stopPropagation();
       setTooltipOpen(volumeInfoButton.getAttribute("aria-expanded") !== "true");

@@ -104,10 +104,11 @@
 
 .calc-tooltip {
   position: absolute;
-  left: 50%;
-  top: calc(100% + 10px);
+  right: 0;
+  bottom: calc(100% + 10px);
   z-index: 50;
-  width: min(16rem, calc(100vw - 3rem));
+  width: 16rem;
+  max-width: calc(100vw - 3rem);
   padding: 0.75rem;
   border: 3px solid #121212;
   background: #121212;
@@ -117,7 +118,7 @@
   line-height: 1.6;
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, 4px);
+  transform: translateY(4px);
   transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
   pointer-events: none;
 }
@@ -125,7 +126,7 @@
 .calc-tooltip.is-open {
   opacity: 1;
   visibility: visible;
-  transform: translate(-50%, 0);
+  transform: translateY(0);
   pointer-events: auto;
 }
 

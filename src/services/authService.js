@@ -7,7 +7,7 @@ import {
   signOut,
 } from 'firebase/auth';
 
-const API_BASE = window.BANTUIN_API_BASE || 'http://localhost:4000/api';
+const API_BASE = window.BANTUIN_API_BASE || 'https://api.bindala.my.id/api';
 const TOKEN_KEY = 'bindala_session_token';
 const USER_KEY = 'bindala_user_profile';
 

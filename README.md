@@ -113,7 +113,13 @@ Gunakan salah satu cara berikut pada terminal di root folder proyek:
 2. Salin `server/.env.example` menjadi `server/.env`, lalu isi kredensial MySQL, `JWT_SECRET` acak yang panjang, URL gambar QRIS statis, dan origin frontend. TLS MySQL aktif secara default dan memverifikasi sertifikat; bila hosting memberikan CA, atur `DB_SSL_CA_PATH` ke file CA tersebut. Untuk MySQL lokal Laragon saja, gunakan `DB_SSL=false` dan `DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true`; backend menolak opsi public-key retrieval untuk host non-lokal. Simpan service account Firebase Admin di `server/serviceAccountKey.json`; file ini diabaikan Git.
 3. Buat skema database: `mysql -u root -p < server/schema.sql`.
 4. Jalankan backend: `cd server`, `npm install`, lalu `npm start`.
-5. Di root proyek jalankan `npm run build`, lalu sajikan folder lewat HTTP, misalnya `npx serve . -l 5173`. Atur `ALLOWED_ORIGIN` di server agar sesuai origin frontend. Jika backend berada di host lain, set `window.BANTUIN_API_BASE` ke URL `/api` sebelum `src/bundle.js`.
+5. Di root proyek jalankan `npm run build`, lalu sajikan folder lewat HTTP, misalnya `npx serve . -l 3000`. Atur `ALLOWED_ORIGIN` di `server/.env` agar sesuai origin frontend. Jika backend berada di host lain, set `window.BANTUIN_API_BASE` ke URL `/api` sebelum `src/bundle.js`.
+
+### Menjalankan Panel Admin Terpisah
+
+Panel admin berada di repo `bantuin-bindala-admin` dan menggunakan backend serta database yang sama dengan web utama. Isi `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di `server/.env` (jangan commit kredensial), lalu pastikan `ALLOWED_ORIGIN` mencakup origin web dan admin. Konfigurasi lokal bawaan mengizinkan web di `http://localhost:3000` dan admin di `http://localhost:5174`; saat bukan mode production, origin HTTP loopback (`localhost`, `127.0.0.1`, atau `::1`) juga diizinkan pada port lokal apa pun.
+
+Jalankan backend dari folder `server` dengan `npm start`, web utama dari root dengan `npx serve -l 3000 .`, dan panel dari repo admin dengan `npm run serve`. Masing-masing perlu terminal sendiri. Restart backend setelah mengubah `.env`; panel admin menggunakan `http://localhost:4000/api` secara default.
 
 `index.html` adalah landing page, `login.html` adalah halaman masuk, dan `dashboard.html` adalah dashboard terpisah. Checkout dan pengiriman order konsultasi mengarahkan pengguna yang belum login ke halaman masuk. Login berhasil membuka dashboard; tautan di dashboard mengembalikan pengguna ke landing page untuk memilih paket.
 

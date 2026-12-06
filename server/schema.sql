@@ -59,3 +59,8 @@ CREATE TABLE IF NOT EXISTS qris_sessions (
   CONSTRAINT fk_qris_sessions_order FOREIGN KEY (order_id) REFERENCES orders (id),
   CONSTRAINT fk_qris_sessions_user FOREIGN KEY (user_id) REFERENCES users (id)
 ) ENGINE=InnoDB;
+
+ALTER TABLE orders
+  ADD COLUMN admin_note TEXT NULL AFTER payment_confirmed_at,
+  ADD COLUMN verified_by VARCHAR(150) NULL AFTER admin_note,
+  ADD COLUMN verified_at DATETIME NULL AFTER verified_by;

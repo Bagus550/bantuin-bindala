@@ -11,6 +11,7 @@ import { initializeApp, cert } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { pool } from './db.js';
 import { requireAuth } from './middleware/auth.js';
+import adminRouter from './routes/admin.js';
 
 const serverDirectory = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(serverDirectory, '.env') });
@@ -42,10 +43,31 @@ const allowedOrigins = (process.env.ALLOWED_ORIGIN || '')
   .map((o) => o.trim())
   .filter(Boolean);
 
+function isLocalDevelopmentOrigin(origin) {
+  if (process.env.NODE_ENV === 'production') {
+    return false;
+  }
+
+  try {
+    const url = new URL(origin);
+    return (
+      url.protocol === 'http:' &&
+      ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+    );
+  } catch {
+    return false;
+  }
+}
+
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      if (
+        !origin ||
+        allowedOrigins.length === 0 ||
+        allowedOrigins.includes(origin) ||
+        isLocalDevelopmentOrigin(origin)
+      ) {
         return callback(null, true);
       }
       return callback(new Error('Origin tidak diizinkan oleh CORS'));
@@ -54,6 +76,7 @@ app.use(
   })
 );
 app.use(express.json());
+app.use('/api/admin', adminRouter);
 
 const asyncHandler = (fn) => (req, res, next) =>
   Promise.resolve(fn(req, res, next)).catch(next);

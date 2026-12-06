@@ -613,13 +613,34 @@
 
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <label
-                  id="calc-volume-label"
-                  for="calc-volume"
-                  class="font-display font-bold text-base"
-                >
-                  3. Perkiraan Jumlah
-                </label>
+                <div class="flex items-center gap-2">
+                  <label
+                    id="calc-volume-label"
+                    for="calc-volume"
+                    class="font-display font-bold text-base"
+                  >
+                    3. Perkiraan Jumlah
+                  </label>
+                  <span class="relative inline-flex group">
+                    <button
+                      type="button"
+                      aria-label="Info perkiraan jumlah"
+                      aria-describedby="calc-volume-tooltip"
+                      class="bg-sun nb-border inline-flex h-6 w-6 items-center justify-center font-mono text-xs font-bold"
+                    >
+                      !
+                    </button>
+                    <span
+                      id="calc-volume-tooltip"
+                      role="tooltip"
+                      class="hidden group-hover:block group-focus-within:block absolute left-0 top-full z-20 mt-2 w-64 bg-ink p-3 font-sans text-xs font-medium leading-relaxed text-cream nb-border"
+                    >
+                      Hitung halaman atau fitur (pilih salah satu). Contoh: 4
+                      halaman isi 4, atau 4 fitur isi 4. Kalau proyek campuran,
+                      isi perkiraan dan jelaskan detailnya ke admin.
+                    </span>
+                  </span>
+                </div>
                 <span
                   id="calc-volume-value"
                   class="bg-sun nb-border px-3 py-1 font-mono text-sm font-bold"
